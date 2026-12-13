@@ -6,7 +6,7 @@
     <title>Gyeongsu (Bob) Cho | 3D/4D Vision Research</title>
     <meta name="description" content="Gyeongsu (Bob) Cho: UNIST Ph.D. student and UT Austin Research Intern working on animatable 3D/4D reconstruction, with selected publications and ongoing research.">
     <meta property="og:title" content="Gyeongsu (Bob) Cho | 3D/4D Vision Research">
-    <meta property="og:description" content="Explore selected publications, manuscripts, and the research internship profile of Gyeongsu (Bob) Cho. Updated October 13, 2026.">
+    <meta property="og:description" content="Explore selected publications, manuscripts, and the research internship profile of Gyeongsu (Bob) Cho. Updated December 13, 2026.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://threedv.github.io/images/anigauss_teaser.jpg">
 
@@ -31,6 +31,7 @@
                 </p>
                 <p>
                   <strong>Seeking a Summer 2027 research internship.</strong>
+                  I build 4D models of articulated bodies, humans and animals, from casual video, and turn them into data and controllable generation.
                   I am a Ph.D. student in the Artificial Intelligence Graduate School at
                   <a href="https://www.unist.ac.kr">UNIST</a>, where I am a member of the
                   <a href="https://unist.info/">3D Vision &amp; Robotics Lab</a> under
@@ -115,12 +116,12 @@
           <table id="ongoing-research" width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
             <tr>
               <td>
-                <h2>Manuscripts &amp; Ongoing Research</h2>
+                <h2>Manuscripts Under Review</h2>
                 <ul>
                   <li><strong>AniGauss++</strong> — Manuscript submitted to IJCV. </li>
-                  <li><strong>Multi-Dancer Generation</strong> — Sony × UT Austin research collaboration; Manuscript in preparation for CVPR. </li>
-                  <li><strong>Animal Agent</strong> — Manuscript in preparation for CVPR. </li>
-                  <li><strong>Animal Motion</strong> — Manuscript in preparation for CVPR. </li>
+                  <li><strong>Multi-Dancer Generation</strong> — Sony × UT Austin research collaboration; Under review at CVPR 2027. </li>
+                  <li><strong>Animal Agent</strong> — Under review at CVPR 2027. </li>
+                  <li><strong>Animal Motion</strong> — Under review at CVPR 2027. </li>
                 </ul>
               </td>
             </tr>
@@ -129,6 +130,8 @@
           <!-- Selected publications -->
           <table id="publications" width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
             <tr><td colspan="2"><h2>Selected Publications</h2></td></tr>
+
+            <tr><td colspan="2"><h3>First-author</h3></td></tr>
 
             <!-- AniGauss (CV4Animals Workshop @ CVPR 2026) -->
             <tr>
@@ -145,7 +148,8 @@
                 <em><strong>CV4Animals Workshop @ CVPR 2026</strong></em>
                 <br>
                 <a href="bob-wiki/assets/research/anigauss-workshop-paper.pdf" target="_blank">[paper]</a> &nbsp;/&nbsp;
-                <a href="https://vision3d-lab.github.io/anigauss/" target="_blank">[project page]</a>
+                <a href="https://vision3d-lab.github.io/anigauss/" target="_blank">[project page]</a> &nbsp;/&nbsp;
+                <a href="bob-wiki/assets/research/anigauss-demo.mp4" target="_blank">[demo video]</a>
                 <br><br>
                 We present a topology-aware Gaussian framework for animatable animal reconstruction from a single in-the-wild image.
               </td>
@@ -166,15 +170,60 @@
                 <br>
                 <em><strong>CVPR 2026 Findings</strong></em>
                 <br>
-                <a href="bob-wiki/assets/research/wildani4d-paper.pdf" target="_blank">[paper]</a> &nbsp;/&nbsp;
-                <a href="https://vision3d-lab.github.io/wildani4d/" target="_blank">[project page]</a>
+                <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Cho_WildAni4D_Towards_4D_Animal_Mesh_Reconstruction_CVPRF_2026_paper.html" target="_blank">[paper]</a> &nbsp;/&nbsp;
+                <a href="https://vision3d-lab.github.io/wildani4d/" target="_blank">[project page]</a> &nbsp;/&nbsp;
+                <a href="bob-wiki/assets/research/wildani4d-demo.mp4" target="_blank">[demo video]</a>
                 <br><br>
                 We present a synthetic animal video pipeline and a video transformer model for reconstructing temporally coherent 4D animal motion and global trajectories from monocular in-the-wild videos.
                 This project is part of a research collaboration with UT Austin.
-                <p>Synthetic test set: MPJPE 91.29 and Shape Consistency 0.0703 (lower is better; units are not specified in the table). <a href="bob-wiki/assets/research/wildani4d-paper.pdf#page=6">[paper, Table 1]</a></p>
               </td>
             </tr>
 
+
+            <!-- DogRecon IJCV (Journal) -->
+            <tr onmouseout="dogrecon_stop()" onmouseover="dogrecon_start()">
+              <td width="25%">
+                <div class="one">
+                  <div class="two" id="dogrecon_image">
+                    <center><img src="images/app2.gif" width="150" height="150" alt="DogRecon animation"></center>
+                  </div>
+                  <center><img src="images/app2.gif" width="150" height="150" alt="DogRecon animation base"></center>
+                </div>
+                <script type="text/javascript">
+                  function dogrecon_start() {
+                    document.getElementById('dogrecon_image').style.opacity = "1";
+                  }
+                  function dogrecon_stop() {
+                    document.getElementById('dogrecon_image').style.opacity = "0";
+                  }
+                  dogrecon_stop();
+                </script>
+              </td>
+
+              <td valign="top" width="75%">
+                <papertitle>
+                  DogRecon: Canine Prior-Guided Animatable 3D Gaussian Dog Reconstruction From a Single Image
+                </papertitle>
+                <br>
+                <em><strong>Gyeongsu Cho</strong>, Changwoo Kang, Donghyeon Soon, Kyungdon Joo</em>
+                <br>
+                <em><strong>International Journal of Computer Vision (IJCV), 2025</strong></em>
+                <br>
+                <a href="https://doi.org/10.1007/s11263-025-02485-5" target="_blank">[paper]</a> &nbsp;/&nbsp;
+                <a href="https://vision3d-lab.github.io/dogrecon/" target="_blank">[project page]</a> &nbsp;/&nbsp;
+                <a href="bob-wiki/assets/research/dogrecon-animation.mp4" target="_blank">[demo video]</a>
+                <br><br>
+                DogRecon is a framework that reconstructs animatable 3D Gaussian dog models from a single RGB image.
+                It leverages a canine prior and a reliable sampling strategy to obtain high-quality 3D shapes and realistic animations of dogs from in-the-wild photos.
+                <p>Earlier workshop version: <strong>CV4Animals Workshop @ CVPR 2024 (Oral)</strong>.
+                  <a href="https://drive.google.com/file/d/1iBRWAKBcO0eGoRMj5di9rdLILR6fRc5h/view" target="_blank">[workshop paper]</a> &nbsp;/&nbsp;
+                  <a href="https://www.youtube.com/watch?v=j0NJR3WSwzU&t=30667s" target="_blank">[oral video]</a>
+                </p>
+              </td>
+            </tr>
+
+
+            <tr><td colspan="2"><h3>Co-authored</h3></td></tr>
 
             <!-- Pose-Diverse Multi-View Virtual Try-on (WACV 2026) -->
             <tr>
@@ -220,49 +269,6 @@
                 Avatar++ studies fast, pose-controllable 3D human avatar generation from a single image.
               </td>
             </tr>
-
-            <!-- DogRecon IJCV (Journal) -->
-            <tr onmouseout="dogrecon_stop()" onmouseover="dogrecon_start()">
-              <td width="25%">
-                <div class="one">
-                  <div class="two" id="dogrecon_image">
-                    <center><img src="images/app2.gif" width="150" height="150" alt="DogRecon animation"></center>
-                  </div>
-                  <center><img src="images/app2.gif" width="150" height="150" alt="DogRecon animation base"></center>
-                </div>
-                <script type="text/javascript">
-                  function dogrecon_start() {
-                    document.getElementById('dogrecon_image').style.opacity = "1";
-                  }
-                  function dogrecon_stop() {
-                    document.getElementById('dogrecon_image').style.opacity = "0";
-                  }
-                  dogrecon_stop();
-                </script>
-              </td>
-
-              <td valign="top" width="75%">
-                <papertitle>
-                  DogRecon: Canine Prior-Guided Animatable 3D Gaussian Dog Reconstruction From a Single Image
-                </papertitle>
-                <br>
-                <em><strong>Gyeongsu Cho</strong>, Changwoo Kang, Donghyeon Soon, Kyungdon Joo</em>
-                <br>
-                <em><strong>International Journal of Computer Vision (IJCV), 2025</strong></em>
-                <br>
-                <a href="https://doi.org/10.1007/s11263-025-02485-5" target="_blank">[paper]</a> &nbsp;/&nbsp;
-                <a href="https://vision3d-lab.github.io/dogrecon/" target="_blank">[project page]</a>
-                <br><br>
-                DogRecon is a framework that reconstructs animatable 3D Gaussian dog models from a single RGB image.
-                It leverages a canine prior and a reliable sampling strategy to obtain high-quality 3D shapes and realistic animations of dogs from in-the-wild photos.
-                <p>Internet-sourced image-to-3D test: CLIP-Similarity 0.8006, a rendered-view semantic-similarity metric rather than geometry accuracy. <a href="bob-wiki/assets/research/dogrecon-paper.pdf#page=8">[paper, Table 2]</a></p>
-                <p>Earlier workshop version: <strong>CV4Animals Workshop @ CVPR 2024 (Oral)</strong>.
-                  <a href="https://drive.google.com/file/d/1iBRWAKBcO0eGoRMj5di9rdLILR6fRc5h/view" target="_blank">[workshop paper]</a> &nbsp;/&nbsp;
-                  <a href="https://www.youtube.com/watch?v=j0NJR3WSwzU&t=30667s" target="_blank">[oral video]</a>
-                </p>
-              </td>
-            </tr>
-
 
             <!-- SlaBins -->
             <tr onmouseout="malle_stop()" onmouseover="malle_start()">
@@ -468,7 +474,7 @@
                     <strong>Research Intern, <a href="https://www.utexas.edu/">UT Austin</a>, 2026–Present</strong><br>
                     Advisors: <a href="https://geopavlakos.github.io/">Prof. Georgios Pavlakos</a> and <a href="https://alexhu.top/">Dr. Hezhen Hu</a>.
                     Develop research pipelines for animatable 4D animal and human reconstruction from monocular videos. <br>
-                    Multi-Dancer Generation is a Sony × UT Austin research collaboration, with the status <em>Manuscript in preparation for CVPR</em>.
+                    Multi-Dancer Generation is a Sony × UT Austin research collaboration, with the status <em>Under review at CVPR 2027</em>.
                   </li>
                   <li>
                     <strong>Graduate Researcher, UNIST – 3D/4D Vision &amp; Graphics (2022 – Present)</strong><br>

@@ -1,3 +1,16 @@
+# Research portfolio changelog — 2026-12-13
+
+## `index.html`
+- Added a one-line research pitch under the internship line.
+- CVPR manuscripts now read "Under review at CVPR 2027" (Multi-Dancer Generation, Animal Agent, Animal Motion); section renamed "Manuscripts Under Review".
+- Selected Publications split into First-author (AniGauss, WildAni4D, DogRecon) and Co-authored (WACV 2026, Avatar++, SlaBins).
+- Replaced the inline metric lines for WildAni4D and DogRecon with links to the existing demo videos; added the AniGauss demo video. Metrics stay on the wiki pages with their table citations.
+- WildAni4D [paper] now points to the CVF open-access page.
+- Social description date updated.
+
+## Status labels elsewhere
+- `internship.html`, `bob-wiki/publications.html`, `bob-wiki/research.html`, `bob-wiki/projects.html`, `research-map/index.html`: CVPR manuscripts marked "Under review at CVPR 2027".
+
 # Research portfolio changelog — 2026-10-13
 
 ## CV
