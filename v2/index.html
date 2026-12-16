@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Bob’s Room · Gyeongsu Cho</title
+  ><meta
+    name="description"
+    content="Visit Gyeongsu (Bob) Cho’s interactive seaside studio. Research on 3D and 4D vision, animals and human motion at UNIST and UT Austin."
+  /><link rel="icon" href="data:," /><link rel="stylesheet" href="room.css" />
+  <main>
+    <canvas
+      aria-label="A 3D desk by the sea. Explore with the menu or tap objects."
+    ></canvas>
+    <div id="shade"></div>
+    <header>
+      <button data-page="about" class="brand">✳ Bob’s Room</button>
+      <nav>
+        <button data-page="about">About</button
+        ><button data-page="work">Research</button
+        ><button data-page="sky">Questions</button
+        ><button data-page="coffee">Contact</button
+        ><a href="../Gyeongsu_Bob_Cho_Research_Intern_CV_Updated.pdf">CV ↗</a>
+      </nav>
+    </header>
+    <div id="loading">GYEONGSU CHO &nbsp; / &nbsp; Tuning in…</div>
+    <div id="tip"></div>
+    <div id="marks"></div>
+    <button id="stop" hidden>× Return to desk</button>
+    <footer>
+      <button id="map">⊹ Explore</button
+      ><small id="hint">Click objects to explore</small>
+      <div>
+        <button id="audio">Sound off</button><a href="../">Classic site ↗</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <article></article>
+    </dialog>
+  </main>
+  <script src="ui.js"></script>
+  <script type="module">
+    import("./studio.js").catch(() => {
+      document.querySelector("#loading").textContent =
+        "3D unavailable · Use the menu above";
+      document.querySelector("#map").onclick = () => show("work");
+    });
+  </script>
+</html>
