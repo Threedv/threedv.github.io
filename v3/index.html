@@ -7,7 +7,7 @@
   ><meta
     name="description"
     content="Visit Gyeongsu (Bob) Cho’s interactive seaside studio. Research on 3D and 4D vision, animals and human motion at UNIST and UT Austin."
-  /><link rel="icon" href="data:," /><link rel="stylesheet" href="room.css" />
+  /><link rel="icon" href="data:," /><link rel="stylesheet" href="room.css?midnight" />
   <main>
     <canvas
       aria-label="A 3D house by the sea. Explore with the menu or tap objects."
@@ -28,14 +28,14 @@
     <div id="marks"></div>
     <button id="stop" hidden>× Return to desk</button>
     <nav id="lift" aria-label="Visit a room">
-      <button>Study</button><button>Terrace</button><button>Lab</button
-      ><button>Observatory</button>
+      <button data-level="01">Study</button><button data-level="01">Terrace</button><button data-level="B1">Lab</button
+      ><button data-level="RF">Observatory</button>
     </nav>
     <footer>
       <button id="map">⊹ Explore</button
       ><small id="hint">Click objects to explore</small>
       <div>
-        <button id="audio">Sound off</button><a href="../">Classic site ↗</a>
+        <button id="audio">Sound off</button><a href="../">Profile ↗</a>
       </div>
     </footer>
     <dialog aria-labelledby="title">
@@ -45,7 +45,7 @@
   </main>
   <script src="ui.js"></script>
   <script type="module">
-    import("./studio.js").catch(() => {
+    import("./studio.js?midnight").catch(() => {
       document.querySelector("#loading").textContent =
         "3D unavailable · Use the menu above";
       document.querySelector("#map").onclick = () => show("work");

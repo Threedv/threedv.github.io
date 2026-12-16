@@ -339,7 +339,40 @@ const pins = [
   [2.91, 0.66, -0.48],
   [3.3, 3.7, -6],
 ];
-const rooms = [{ scene, targets: study.map((a, i) => [...a, pins[i]]) }],
+import { enrich } from "./study.js";
+const updateDesk = enrich({
+  T,
+  scene,
+  put,
+  group,
+  box,
+  disk,
+  mesh,
+  plane,
+  mat,
+  flat,
+  texture,
+  decal,
+  glow,
+  oak,
+  brass,
+  ink,
+  ivory,
+  plant,
+  monitor,
+  keys,
+  mug,
+  books,
+  lamp,
+  cam,
+});
+const rooms = [
+    {
+      scene,
+      update: updateDesk,
+      targets: study.map((a, i) => [...a, pins[i]]),
+    },
+  ],
   names = ["study", "terrace", "lab", "observatory"],
   buttons = [...document.querySelectorAll("#lift button")];
 let room, index;

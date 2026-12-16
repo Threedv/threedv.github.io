@@ -1,0 +1,81 @@
+:root {
+  --ink: #192c34;
+  --sea: #08686c;
+  --rule: 1px solid #d5dfdc;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+body {
+  margin: 0;
+  background: #fffefa;
+  color: #35464d;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+main { width: min(92%, 1020px); margin: auto; overflow-wrap: anywhere; }
+main :is(td, tr, p, a, strong) { font-family: inherit; font-size: inherit; }
+main a { color: var(--sea); text-underline-offset: .22em; }
+main a:is(:hover, :focus-visible) { color: #a44222; text-decoration: underline; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[id] { scroll-margin-top: 24px; }
+nav, .links { display: flex; flex-wrap: wrap; gap: .55em 1.5em; font-size: .9rem; font-weight: 550; }
+nav { justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--ink); }
+nav a { color: var(--ink); }
+header, .highlights {
+  display: grid;
+  grid-template-columns: 1fr 27%;
+  column-gap: 6%;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+h1, h2 { font: 400 clamp(1.8rem, 3vw, 2.25rem)/1.12 var(--serif); color: var(--ink); letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.8vw, 4.35rem); margin: .14em 0 0; letter-spacing: -.055em; }
+h1 i { color: var(--sea); }
+.label, h3 { color: var(--sea); font: 650 .73rem/1.5 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.portrait { grid-column: 2; grid-row: 1 / 3; }
+.portrait img { width: 100%; height: auto; display: block; border-radius: 3px; }
+.bio .lead { font: clamp(1.27rem, 2vw, 1.55rem)/1.38 var(--serif); color: var(--ink); margin: .75em 0; }
+.bio .seeking { font-size: .92rem; }
+.seeking a, .links a { text-decoration: underline; text-decoration-color: #afc6c2; }
+.seeking a::after { content: ' ↗'; }
+.highlights { grid-template-columns: 1fr 36%; border-top: var(--rule); }
+#news ul { list-style: none; padding: 0; }
+#news li { display: grid; grid-template-columns: 4rem 1fr; margin: .75rem 0 0; font-size: .94rem; }
+#news strong { color: var(--sea); font-variant-numeric: tabular-nums; }
+.study {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 8 / 5;
+  background: url('v3/study.webp') center/cover, linear-gradient(160deg,#d6eaef,#f7e9ca 58%,#86b8ba 58%,#477683);
+  border-radius: 3px;
+}
+.study > span { background: #fffefa; padding: .45em .75em 0 0; font: 1.45rem/1.35 var(--serif); }
+aside .links { margin-top: .9rem; justify-content: space-between; }
+main > table { table-layout: fixed; border-top: var(--rule); padding-block: 2.25rem; float: none; }
+main > table > tbody > tr > td { padding: 0 !important; }
+main ul { padding-left: 1.25em; }
+main li { margin-bottom: .5em; }
+main td > :last-child { margin-bottom: 0; }
+main li::marker { color: #678e8c; }
+#publications { table-layout: auto; }
+#publications tr > td + td { font-size: .94rem; padding-left: 2rem !important; }
+#publications tr > td:not([colspan]) { padding-block: 1.25rem !important; border-top: var(--rule); }
+#publications td:first-child:not([colspan]) { width: 160px; }
+papertitle { font: bold 1.17rem/1.4 var(--serif); color: var(--ink); }
+.one img { object-fit: contain; }
+h3 { margin: 2rem 0 1rem; }
+@media (max-width: 760px) {
+  main { width: 89%; }
+  nav, .links { font-size: .83rem; justify-content: start; gap: .65rem 1rem; }
+  header { grid-template-columns: 1fr 28%; column-gap: 4%; }
+  .portrait { grid-row: 1; }
+  .bio { grid-column: 1 / -1; }
+  .label { font-size: .65rem; }
+  h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
+  .highlights { grid-template-columns: 1fr; gap: 2rem; }
+  aside { width: min(100%, 450px); }
+  #publications, #publications :is(tbody, tr, td) { display: block; width: auto; }
+  #publications tr > td + td:not([colspan]) { border: none; padding: 0 0 1.5rem !important; }
+  #publications tr > td:first-child:not([colspan]) { width: auto; padding-bottom: .5rem !important; }
+  .one, .two, .one img { width: 112px; height: 112px; }
+  .seminar-list td { display: block; width: auto; white-space: normal; }
+  .seminar-date { margin-top: .75rem; }
+}

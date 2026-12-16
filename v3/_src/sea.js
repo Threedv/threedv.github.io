@@ -89,6 +89,15 @@ float lamps(float x,float y,float px){
   return smoothstep(.27,.86,hash21(id-19.))*(1.5*bell(r/max(.198,px*146.))+.33*bell(r/.47));
 }
 const vec3 amber=vec3(1.,.59,.205);
+const float cape=.854;
+float sweep(){return sin(clockSea*.84);}
+float beacon(){return .32+.68*pow(max(0.,cos(clockSea*.84)),14.);}
+float ferry(){return .48+1.14*fract(.5+clockSea*.005);}
+float passage(){return smoothstep(.0,.1,min(ferry()-.48,1.62-ferry()));}
+float panel(vec2 p,vec2 size,float px){
+  vec2 d=abs(p)-size;
+  return 1.-smoothstep(-px,px,max(d.x,d.y));
+}
 vec3 coast(vec2 p,vec3 col,float px){
   float h=p.y,x=p.x;
   for(int i=0;i<3;i++){
@@ -101,6 +110,19 @@ vec3 coast(vec2 p,vec3 col,float px){
   float town=village(x);
   float terrace=.004+.019*town*n2(vec2(x*27.,1.));
   col+=amber*town*(.17*exp(-h*95.)+lamps(x,h,px)*(1.-smoothstep(terrace,terrace+.004,h)));
+  float u=x-cape;
+  if(abs(u)<.19){
+    float rock=.015*bell(u/.033)+.003*n2(vec2(x*180.,2.));
+    col=mix(col,vec3(.026,.078,.135),smoothstep(-px,px,rock-h));
+    float tower=panel(vec2(u,h-.029),vec2(.007-.087*h,.015),px);
+    col=mix(col,mix(vec3(.13,.19,.26),vec3(.67,.64,.52),smoothstep(-.003,.004,u)),tower);
+    vec2 q=vec2(u,h-.048);
+    float trim=panel(vec2(u,abs(q.y)-.004),vec2(.006,.0012),px);
+    col=mix(col,vec3(.05,.08,.14),trim);
+    float reach=u*sweep();
+    col+=vec3(1.,.83,.53)*(.17*bell(q.y/(.002+.062*abs(u)))*smoothstep(0.,.02,reach)
+      *bell(u/.092)*abs(sweep())+.48*beacon()*exp(-length(q)*94.)+1.3*bell(length(q)/.0035));
+  }
   return col;
 }
 
@@ -136,6 +158,7 @@ vec3 ocean(vec2 p){
   float rx=x+(.006+.14*z)*(a+b);
   float gold=village(rx)*exp(-z*21.);
   col+=amber*gold*(.13+1.68*crest*lamps(rx,.004, .001)+.25*crest);
+  col+=vec3(1.,.78,.43)*beacon()*bell((rx-cape)/(.005+.09*z))*(.15+1.5*crest)*exp(-z*19.);
   col+=vec3(.31,.85,.94)*max(0.,ring)*(.72+b);
   return col;
 }
@@ -147,6 +170,23 @@ void main(){
   else {
     col=sky(p,px);
     if(p.y<.15) col=coast(p,col,px);
+  }
+  // Night ferry: the waterline sits just in front of the headland.
+  vec2 f=p-vec2(ferry(),-.009);
+  if(abs(f.x)<.066 && abs(f.y)<.081){
+    vec3 base=col;
+    float hull=panel(f-vec2(0.,.003),vec2(.034+.48*f.y,.0035),px);
+    float cabin=panel(f-vec2(-.003,.009),vec2(.025,.004),px);
+    float bridge=panel(f-vec2(.011,.014),vec2(.007,.002),px);
+    col=mix(col,vec3(.026,.068,.122),max(hull,max(cabin,bridge)));
+    float ports=bell((f.y-.009)/max(px,.0012))*(.59+.41*cos(f.x*1190.));
+    col+=amber*(ports*cabin+.85*bridge)+vec3(.98,.21,.08)*bell(length(f-vec2(-.031,.007))/.0016);
+    if(f.y<0.){
+      float wave=n2(f*vec2(97.,780.)+clockSea*.79);
+      float dx=f.x+(wave-.5)*.025;
+      col+=amber*(.45*bell(dx/.023)+.72*bell((dx-.011)/.006))*wave*wave*exp(f.y*57.);
+    }
+    col=mix(base,col,passage());
   }
   col*=1.-.26*pow(abs(p.x-1.),3.);
   col+=(hash21(gl_FragCoord.xy)-.5)*.011;

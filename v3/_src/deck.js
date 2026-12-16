@@ -149,15 +149,25 @@ export function deck({
         vec3 n=normalize(vec3(.14*slope.x,1.,.22*slope.y));
         vec3 ray=reflect(-eye,n);
         float fres=pow(1.-clamp(dot(n,eye),0.,1.),3.);
-        vec2 floorUV=p+.12*slope;
+        // Trace light through the air/water boundary to the tiled basin.
+        vec3 bent=refract(-eye,n,.751);
+        vec2 floorUV=p+bent.xz*(.82/max(.35,-bent.y));
+        vec2 footprint=fwidth(floorUV*6.);
         vec2 grid=abs(fract(floorUV*6.)-.5);
-        float grout=smoothstep(.45,.5,max(grid.x,grid.y));
+        vec2 seam=1.-smoothstep(vec2(.012),.036+.5*footprint,.5-grid);
+        seam*=.05/(.05+footprint);
+        float grout=max(seam.x,seam.y);
         vec2 cell=floorUV*3.6;
         for(int j=0;j<3;j++) cell+=.63*sin(cell.yx*1.43+float(j)*2.+t*.43);
         float lace=pow(max(0.,1.-abs(sin(cell.x)+sin(cell.y))*.65),8.);
         float edge=min(3.1-abs(p.x),.64-p.y);
         vec3 water=mix(vec3(.003,.038,.088),vec3(.008,.29,.32),.29+.38*swell+.33*exp(-edge));
-        water*=1.-.15*grout;
+        float glaze=hash(floor(floorUV*6.))-.5;
+        water*=1.-.36*grout+.12*glaze/(1.+length(footprint));
+        // Recessed underwater lamps throw widening fans across the floor.
+        vec2 lamp=vec2(3.1-abs(floorUV.x),abs(floorUV.y+2.65)-1.76);
+        float fan=exp(-1.55*abs(lamp.x)-pow(abs(lamp.y)/(.19+.55*abs(lamp.x)),2.));
+        water+=vec3(.08,.52,.61)*fan*(.61+lace);
         water+=vec3(.04,.25,.21)*(lace*.58+exp(-edge*4.)+crest);
         vec3 sky=mix(vec3(.31,.29,.45),vec3(.014,.046,.13),smoothstep(.0,.54,ray.y));
         vec3 col=mix(water,sky,.14+.8*fres);
@@ -166,6 +176,7 @@ export function deck({
         float streak=abs(abs(p.x+.49*slope.x)-(3.31-.28*(p.y+4.9)));
         col+=vec3(1.,.41,.09)*exp(-streak*9.)*smoothstep(-5.2,-4.4,p.y)*(p.x<0.?fire.x:fire.y)*(.5+slope.y);
         col+=vec3(.21,.58,.62)*exp(-max(0.,p.y+5.9)*26.);
+        col+=vec3(.18,.42,.43)*exp(-abs(edge-.014-.009*slope.x)*96.)*(.65+.34*swell);
         gl_FragColor=vec4(col,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

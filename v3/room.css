@@ -80,6 +80,11 @@ a:hover,
 button:hover {
   color: #ffc373;
 }
+canvas{filter:contrast(1.045) saturate(.94)}
+header nav,footer{font: 500 14px system-ui;letter-spacing:.018em}
+#lift button{transition:background .25s;color:#fff7e5}
+#lift button:before{content:attr(data-level);font:10px monospace;margin-right:7px;opacity:.7}
+@media(max-width:760px){header nav{font-size:12px}#lift button:before{display:none}}
 .brand {
   font:
     italic bold 27px Georgia,

@@ -233,6 +233,30 @@ export function lab({
     o.material = shaders.get(m);
   });
 
+  // Contour pass: sample actual ear-tip motion in 3D, not a second animation.
+  const head = dog.root.children.find(o => o.isGroup && o.position.y > .7);
+  const ears = head?.children.filter(o => o.isGroup && o.position.y > .2) ?? [];
+  const tracks = ears.map(ear => {
+    const geometry = new T.BufferGeometry();
+    const points = new T.BufferAttribute(new Float32Array(32 * 3), 3);
+    geometry.setAttribute("position", points);
+    const fade = [];
+    for (let i = 0; i < points.count; i++) {
+      const k = (1 - i / points.count) ** 2;
+      fade.push(.52 * k, .86 * k, k);
+    }
+    geometry.setAttribute("color", new T.Float32BufferAttribute(fade, 3));
+    const line = put(scene, new T.Line(geometry, new T.LineBasicMaterial({
+      vertexColors: true, transparent: true, depthWrite: false,
+      blending: T.AdditiveBlending,
+    })));
+    line.frustumCulled = false;
+    const pin = mesh(scene, new T.OctahedronGeometry(.032), flat(0xffdc92));
+    pin.castShadow = pin.receiveShadow = false;
+    return { ear, points, line, pin };
+  });
+  let sampled = -1;
+
   // Servo shoulders, articulated forearms and gimballed stereo cameras.
   const arms = [];
   function bearing(p, r) {
@@ -355,6 +379,18 @@ export function lab({
     );
     dog.root.position.y = 0.61 + 0.037 * sin(t * 2.1);
     dog.root.rotation.y = 0.24 * sin(t * 0.73);
+    for (const { ear, points, line, pin } of tracks) {
+      line.visible = pin.visible = mode.value === 1;
+      if (!line.visible) continue;
+      ear.localToWorld(pin.position.set(0, .298, .04));
+      if (t - sampled > .2 || t < sampled) {
+        for (let i = 0; i < points.count; i++) pin.position.toArray(points.array, i * 3);
+      } else if (t - sampled >= .04) points.array.copyWithin(3, 0);
+      pin.position.toArray(points.array);
+      points.needsUpdate = true;
+    }
+    if (mode.value !== 1) sampled = -1;
+    else if (t - sampled >= .04 || t < sampled) sampled = t;
     dial.rotation.y = 0.19 * t;
     sweep.position.y = cut.value = 1.52 - 0.99 * cos(t * 1.58);
     projector.intensity = 4.6 + 0.65 * sin(t * 3);

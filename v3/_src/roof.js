@@ -487,9 +487,55 @@ export function roof({
     ],
     [0, 1, 1, 2, 2, 3],
   );
+  // A small inclined spiral in the gap between the two charts.
+  const galaxy = texture(512, 512, (c) => {
+    c.translate(256, 256);
+    const haze = c.createRadialGradient(0, 0, 0, 0, 0, 238);
+    haze.addColorStop(0, "#fff4ce");
+    haze.addColorStop(.12, "#f1daff88");
+    haze.addColorStop(.42, "#948aff41");
+    haze.addColorStop(1, "#507dff00");
+    c.fillStyle = haze;
+    c.fillRect(-256, -256, 512, 512);
+    for (let i = 1; i < 4600; i++) {
+      const r = 232 * Math.sqrt(i / 4600);
+      const a = i * Math.PI + 2.8 * Math.log(1 + r / 28) + .38 * Math.sin(i * 2.39);
+      const w = 1 + 3 * Math.sin(i * 1.17) ** 2;
+      c.globalAlpha = .42 * (1 - r / 232);
+      c.fillStyle = i % 7 ? "#86caff" : "#ffe9df";
+      c.fillRect(r * Math.cos(a), r * Math.sin(a), w, w);
+    }
+  });
+  const spiral = decal(scene, galaxy, 1.65, .56, .45, 3.79, -5.6);
+  spiral.rotation.z = .42;
+  spiral.material.opacity = .46;
+  const streak = texture(256, 16, (c) => {
+    const tail = c.createLinearGradient(0, 0, 256, 0);
+    tail.addColorStop(0, "#65acff00");
+    tail.addColorStop(.95, "#b7ecffba");
+    tail.addColorStop(1, "#ffffff");
+    c.fillStyle = tail;
+    c.fillRect(0, 6, 255, 4);
+    c.beginPath();
+    c.arc(249, 8, 7, 0, tau);
+    c.fill();
+  });
+  const meteor = decal(scene, streak, 1.05, .054, 0, 0, -5.35);
+  meteor.rotation.z = -.38;
+  for (const { material } of [spiral, meteor]) {
+    material.depthWrite = false;
+    material.blending = T.AdditiveBlending;
+  }
   return {
     targets,
     update(t, dx = 0, dy = 0) {
+      const phase = (t + 10) % 14;
+      meteor.visible = phase < 1;
+      if (meteor.visible) {
+        meteor.position.x = -2.3 + 3.5 * phase + 1.2 * Math.sin(Math.floor((t + 10) / 14) * 4);
+        meteor.position.y = 4.19 - 1.4 * phase;
+        meteor.material.opacity = .78 * Math.sin(Math.PI * phase) ** 2;
+      }
       const k = 1 - Math.exp(-5 * Math.min(0.1, Math.max(0, t - last)));
       last = t;
       fork.rotation.y +=
