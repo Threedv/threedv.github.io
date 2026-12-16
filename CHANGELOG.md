@@ -1,3 +1,15 @@
+# Research portfolio changelog — 2026-12-16
+
+## `open-questions/` (new)
+- New page "Open Questions": 56 questions in 8 categories, English with Korean (toggle to English only), intro and closing invitation.
+- All questions live in `open-questions/questions-data.js`, one line each (`cat`, `en`, `ko`, optional `featured`, `take`, `takeKo`, `origin`). Numbers are counted automatically, so adding, moving or rewording a question is a one-line edit.
+
+## `index.html`
+- New section "Questions I could talk about for hours" before the footer, showing the questions marked `featured` in the data file, with links to the full page and email. Added "Open Questions" to the top links.
+
+## `bob-wiki/questions.html`
+- Added a pointer to the new Open Questions page; the research questions are unchanged.
+
 # Research portfolio changelog — 2026-12-13
 
 ## `index.html`

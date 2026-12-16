@@ -56,7 +56,8 @@
                   <strong><a href="internship.html">Research Internship Profile</a></strong><br>
                   <a href="#publications">Selected Publications</a> &nbsp;/&nbsp;
                   <a href="#academic-service">Academic Service</a> &nbsp;/&nbsp;
-                  <a href="#seminars">Seminars</a>
+                  <a href="#seminars">Seminars</a> &nbsp;/&nbsp;
+                  <a href="#open-questions">Open Questions</a>
                 </p>
               </td>
               <td style="padding:2.5%;width:40%;max-width:40%">
@@ -520,6 +521,46 @@
               <p>Teaching assistant: Linear Algebra (Chung-Ang University), Computer Graphics and Introduction to AI Programming 2 (UNIST). Tutor: Hyundai Motor Company internal Python and data-analysis program. </p>
             </td></tr>
           </tbody></table>
+
+          <!-- Open Questions: questions are edited in open-questions/questions-data.js -->
+          <table id="open-questions" width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
+            <tr><td>
+              <h2>Questions I could talk about for hours</h2>
+              <p>
+                I love conversations that start with a research question and somehow end up discussing alien civilizations, the future of humanity, or whether we're living in a simulation.
+                Here are a few questions I've been thinking about lately.
+              </p>
+              <ul id="featured-questions" class="news-list">
+                <noscript><li><a href="open-questions/">See the questions</a></li></noscript>
+              </ul>
+              <p>
+                I could happily spend hours talking about any of these. If you feel the same way, I'd love to hear from you.
+              </p>
+              <p>
+                <a href="open-questions/">More questions →</a> &nbsp;&nbsp;
+                <a href="mailto:threedv@unist.ac.kr">Email me</a>
+              </p>
+            </td></tr>
+          </tbody></table>
+          <script src="open-questions/questions-data.js"></script>
+          <script>
+            (function () {
+              var data = window.OPEN_QUESTIONS;
+              var list = document.getElementById("featured-questions");
+              if (!data || !list) { return; }
+              var n = 0, numbers = new Map();
+              data.CATEGORIES.forEach(function (cat) {
+                data.QUESTIONS.forEach(function (q) { if (q.cat === cat.id) { numbers.set(q, ++n); } });
+              });
+              data.QUESTIONS.filter(function (q) { return q.featured; })
+                .sort(function (a, b) { return a.featured - b.featured; })
+                .forEach(function (q) {
+                  var li = document.createElement("li");
+                  li.innerHTML = '<a href="open-questions/#q' + numbers.get(q) + '" style="color:inherit">' + q.en + '</a>';
+                  list.appendChild(li);
+                });
+            }());
+          </script>
 
           <!-- Footer -->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
