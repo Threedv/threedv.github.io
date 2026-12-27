@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c2b29" />
+    <title>A Day as a Dog · Weekend Lab 001</title>
+    <link rel="icon" href="./paw.svg" />
+    <script type="module" crossorigin src="./assets/index-L8Y-dF3W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1LMWpS1.css">
+  </head>
+  <body data-state="loading">
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="A riverside park in Seoul, seen through a golden retriever's eyes"
+    ></canvas>
+    <main id="ui">
+      <div id="intro">
+        <div class="eyebrow"><span></span>Weekend Lab <b>/</b> 001</div>
+        <h1>A Day <i>as a</i> Dog</h1>
+      </div>
+      <div class="tools">
+        <button id="mute" title="Mute sound (M)" aria-label="Mute sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9v6h4l5 4V5L8 9z" />
+            <path class="on" d="M16 8q3 4 0 8m3-11q5 7 0 14" />
+            <path class="off" d="m17 10 5 5m0-5-5 5" />
+          </svg>
+        </button>
+        <button id="motion" title="Reduce motion" aria-label="Reduce motion" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 12h14a3.3 3.3 0 1 0-3-4M4 8h4a2 2 0 1 0-2-2M6 16h7a2.3 2.3 0 1 1-2.1 3" />
+            <path class="off" d="m4 3 16 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="location">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 17h20M6 20h12M6 16a6 6 0 0 1 12 0M12 3v4m7-1-2 2M5 6l2 2M2 11l2 1m18-1-2 1" /></svg
+        >Seoul <b>·</b> 6:12 AM
+      </div>
+      <section id="center">
+        <h2 id="caption"></h2>
+        <div id="controls">
+          <kbd>W A S D</kbd> Move <kbd>Mouse</kbd> Look <kbd>Shift</kbd> Run <kbd>Space</kbd> Sniff
+          <kbd>R</kbd> Restart <kbd>H</kbd> Hide UI
+        </div>
+        <button id="play">
+          <svg viewBox="0 0 22 22">
+            <path d="M5 4a1 1 0 0 1 1.5-.86L19 10.16a1 1 0 0 1 0 1.72L6.5 18.86A1 1 0 0 1 5 18Z" /></svg
+          ><span>Click to play</span>
+        </button>
+      </section>
+      <p id="hint" role="status"></p>
+      <div id="loading" aria-live="polite">
+        <img src="./paw.svg" alt="" />
+        <div id="progress">Opening the park</div>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+    </main>
+  </body>
+</html>
